@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07040c">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Un ramo de tulipanes morados hecho con código, para Nani.">
+  <title>Para Nani — un ramo que no se marchita</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0514'/%3E%3Cpath d='M32 52V34' stroke='%237c9a6a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 36c-9 0-14-5-14-12 0-5 3-9 7-8 3 .7 5 3 7 6 2-3 4-5.3 7-6 4-1 7 3 7 8 0 7-5 12-14 12Z' fill='%23a77bff'/%3E%3Cpath d='M32 36c-4-4-5-10-3-16 1-3 2-4 3-6 1 2 2 3 3 6 2 6 1 12-3 16Z' fill='%23d8c6ff'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="assets/fonts/cormorant-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-locked">
+
+  <!-- Escenario fijo: el ramo vive detrás de todo -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="stage-glow" aria-hidden="true"></div>
+  <div class="stage-grain" aria-hidden="true"></div>
+
+  <!-- Portada -->
+  <section class="cover" id="cover" aria-labelledby="cover-title">
+    <div class="cover__inner">
+      <header class="cover__top">
+        <span class="mono">para nani</span>
+        <span class="mono mono--dim">código + tulipanes</span>
+      </header>
+
+      <div class="cover__center">
+        <p class="kicker kicker--center">Un regalo hecho a mano <span class="kicker__sep">(y en código)</span></p>
+        <h1 class="cover__title" id="cover-title">Para Nani,</h1>
+        <p class="cover__sub">un ramo que no se marchita.</p>
+
+        <button class="btn btn--open" id="btn-open" type="button">
+          <span class="btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 12c-4.5 0-7.5-2.8-8-7.2 3.2 0 6 1.2 8 4.2 2-3 4.8-4.2 8-4.2-.5 4.4-3.5 7.2-8 7.2Z"/><path d="M8.5 21h7"/></svg>
+          </span>
+          Abrir mi ramo
+        </button>
+        <p class="cover__note mono">Con sonido · mejor con auriculares</p>
+      </div>
+
+      <footer class="cover__bottom">
+        <pre class="cover__ascii" aria-hidden="true">      .-"""-.
+    .'  .-.  '.
+   /   /   \   \
+  |   |     |   |
+   \   \   /   /
+    '.  '-'  .'
+      '-...-'</pre>
+        <p class="cover__code mono"><span class="c-key">for</span> (cada pétalo <span class="c-key">of</span> mi ramo) bloom(<span class="c-str">"Nani"</span>);</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Control de música de fondo -->
+  <div class="music-pill" id="music-pill" role="group" aria-label="Música de fondo">
+    <button class="music-pill__btn" id="intro-toggle" type="button" aria-label="Pausar música de fondo" aria-pressed="true">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music-pill__meta">
+        <span class="music-pill__title">You're So Dark</span>
+        <span class="music-pill__artist">Arctic Monkeys</span>
+      </span>
+      <span class="music-pill__icon" aria-hidden="true">
+        <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+      </span>
+    </button>
+  </div>
+
+  <main id="main">
+
+    <!-- Inicio: el ramo termina de armarse -->
+    <section class="hero" id="hero" data-layout="hero" aria-label="Un ramo para Nani">
+      <div class="hero__top">
+        <span class="mono">para nani</span>
+        <span class="mono mono--dim">tulipanes de código</span>
+      </div>
+      <div class="hero__bottom">
+        <p class="hero__caption">Hecho con código. <em>No se marchita.</em></p>
+        <a class="scroll-cue" href="#historia" aria-label="Bajar para leer los mensajes">
+          <span class="scroll-cue__text mono">Desliza, hay algo que quiero decirte</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <div id="historia" class="story">
+
+      <!-- Mensajes: se generan desde js/content.js -->
+      <div id="messages"></div>
+
+      <!-- Sección especial: Estrella -->
+      <section class="moment moment--estrella" id="estrella" data-layout="story" aria-labelledby="estrella-heading">
+        <article class="estrella-card" data-reveal>
+          <header class="card-head">
+            <span class="mono card-head__index" id="estrella-label">05 — Una canción</span>
+            <span class="mono card-head__tag">especial</span>
+          </header>
+
+          <div class="estrella-card__text" id="estrella-text"></div>
+
+          <div class="player" id="player">
+            <div class="player__top">
+              <div class="player__art">
+                <img src="assets/img/estrella-cover.jpg" alt="Portada de la canción Estrella" width="300" height="300" loading="lazy">
+                <span class="player__ring" aria-hidden="true"></span>
+              </div>
+
+              <div class="player__meta">
+                <span class="mono player__eyebrow" id="player-status">Escúchala aquí</span>
+                <h2 class="player__title" id="estrella-heading">Estrella</h2>
+                <p class="player__artist">Oblivion's Mighty Trash &amp; Tuny D</p>
+              </div>
+
+              <button class="player__play" id="estrella-toggle" type="button" aria-label="Reproducir Estrella" aria-pressed="false">
+                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8.2 5.2v13.6a1 1 0 0 0 1.52.85l10.8-6.8a1 1 0 0 0 0-1.7L9.72 4.35A1 1 0 0 0 8.2 5.2Z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>
+              </button>
+            </div>
+
+            <div class="player__timeline">
+              <span class="mono player__time" id="estrella-current">0:00</span>
+              <input class="player__range" id="estrella-range" type="range" min="0" max="1000" step="1" value="0" aria-label="Avanzar o retroceder en Estrella">
+              <span class="mono player__time" id="estrella-duration">3:12</span>
+            </div>
+
+            <div class="player__foot">
+              <p class="player__hint" id="player-hint">Al darle play, la música de fondo se pausa.</p>
+              <a class="spotify-link" id="spotify-link" href="https://open.spotify.com/track/2Jzx8vqaMPLVGDBzv0ZH4j" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21Zm4.82 15.14a.66.66 0 0 1-.9.22c-2.48-1.52-5.6-1.86-9.28-1.02a.66.66 0 1 1-.29-1.28c4.02-.92 7.48-.52 10.26 1.18.31.19.41.6.21.9Zm1.29-2.86a.82.82 0 0 1-1.12.27c-2.83-1.74-7.15-2.25-10.5-1.23a.82.82 0 1 1-.48-1.57c3.83-1.16 8.58-.59 11.83 1.41.38.23.5.73.27 1.12Zm.11-2.98C14.88 8.78 9.3 8.6 6.06 9.58a.98.98 0 1 1-.57-1.88c3.73-1.13 9.88-.91 13.77 1.4a.98.98 0 0 1-1 1.68l-.04.02Z"/></svg>
+                Abrir en Spotify
+              </a>
+            </div>
+          </div>
+
+          <audio id="estrella-audio" src="assets/audio/estrella.mp3" preload="metadata"></audio>
+        </article>
+      </section>
+    </div>
+
+    <!-- Cierre -->
+    <section class="final" id="final" data-layout="final" aria-labelledby="final-title">
+      <div class="final__content">
+        <p class="kicker kicker--center" data-reveal>Nani,</p>
+        <h2 class="final__title" id="final-title" data-reveal>Tengo algo que <em>preguntarte...</em></h2>
+        <div class="final__ask" data-reveal>
+          <button class="btn btn--ask" id="btn-ask" type="button" aria-expanded="false" aria-controls="final-card">¿Qué es?</button>
+        </div>
+        <div class="final__card" id="final-card" role="status" aria-live="polite" hidden>
+          <span class="final__card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.2v-7.4"/><path d="M12 13.8c-3.2 0-5.3-2-5.3-4.7 0-1.8 1-3.1 2.5-3.1 1.1 0 2.1.9 2.8 2.3 0 0-2.2-5.6 0-7.1 2.2 1.5 0 7.1 0 7.1.7-1.4 1.7-2.3 2.8-2.3 1.5 0 2.5 1.3 2.5 3.1 0 2.7-2.1 4.7-5.3 4.7Z"/></svg>
+          </span>
+          <p class="final__card-label mono">La respuesta</p>
+          <p class="final__card-text">Mejor te lo digo en persona.</p>
+        </div>
+        <p class="final__foot mono" data-reveal>hecho con código, tulipanes y cariño</p>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript">
+      <p>Este ramo necesita JavaScript para florecer. Actívalo y vuelve a abrir la página, por favor.</p>
+    </div>
+  </noscript>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/bouquet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
